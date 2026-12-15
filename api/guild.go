@@ -4,10 +4,10 @@ import (
 	"io"
 	"net/url"
 
-	"github.com/diamondburned/arikawa/v3/discord" // for clarity
-	"github.com/diamondburned/arikawa/v3/internal/intmath"
-	"github.com/diamondburned/arikawa/v3/utils/httputil"
-	"github.com/diamondburned/arikawa/v3/utils/json/option"
+	"github.com/tiramisuchat/arikawa/v3/discord" // for clarity
+	"github.com/tiramisuchat/arikawa/v3/internal/intmath"
+	"github.com/tiramisuchat/arikawa/v3/utils/httputil"
+	"github.com/tiramisuchat/arikawa/v3/utils/json/option"
 )
 
 // MaxGuildFetchLimit is the limit of max guilds per request, as imposed by
@@ -16,7 +16,7 @@ const MaxGuildFetchLimit = 100
 
 var EndpointGuilds = Endpoint + "guilds/"
 
-// https://discord.com/developers/docs/resources/guild#create-guild-json-params
+// https://tiramisu.chat/developers/docs/resources/guild#create-guild-json-params
 type CreateGuildData struct {
 	// Name is the 	name of the guild (2-100 characters)
 	Name string `json:"name"`
@@ -243,7 +243,7 @@ func (c *Client) LeaveGuild(id discord.GuildID) error {
 	return c.FastRequest("DELETE", EndpointMe+"/guilds/"+id.String())
 }
 
-// https://discord.com/developers/docs/resources/guild#modify-guild-json-params
+// https://tiramisu.chat/developers/docs/resources/guild#modify-guild-json-params
 type ModifyGuildData struct {
 	// Name is the guild's name.
 	Name string `json:"name,omitempty"`
@@ -336,7 +336,7 @@ func (c *Client) VoiceRegionsGuild(guildID discord.GuildID) ([]discord.VoiceRegi
 	return vrs, c.RequestJSON(&vrs, "GET", EndpointGuilds+guildID.String()+"/regions")
 }
 
-// https://discord.com/developers/docs/resources/audit-log#get-guild-audit-log-query-string-parameters
+// https://tiramisu.chat/developers/docs/resources/audit-log#get-guild-audit-log-query-string-parameters
 type AuditLogData struct {
 	// UserID filters the log for actions made by a user.
 	UserID discord.UserID `schema:"user_id,omitempty"`
@@ -403,7 +403,7 @@ func (c *Client) AttachIntegration(
 	)
 }
 
-// https://discord.com/developers/docs/resources/guild#modify-guild-integration-json-params
+// https://tiramisu.chat/developers/docs/resources/guild#modify-guild-integration-json-params
 type ModifyIntegrationData struct {
 	// ExpireBehavior is the behavior when an integration subscription lapses
 	// (see the integration expire behaviors documentation).
@@ -457,7 +457,7 @@ func (c *Client) GuildWidgetSettings(
 // ModifyGuildWidgetData is the structure to modify a guild widget object for
 // the guild. All attributes may be passed in with JSON and modified.
 //
-// https://discord.com/developers/docs/resources/guild#guild-widget-object
+// https://tiramisu.chat/developers/docs/resources/guild#guild-widget-object
 type ModifyGuildWidgetData struct {
 	// Enabled specifies whether the widget is enabled.
 	Enabled option.Bool `json:"enabled,omitempty"`
@@ -499,35 +499,35 @@ func (c *Client) GuildVanityInvite(guildID discord.GuildID) (*discord.Invite, er
 	return inv, c.RequestJSON(&inv, "GET", EndpointGuilds+guildID.String()+"/vanity-url")
 }
 
-// https://discord.com/developers/docs/resources/guild#get-guild-widget-image-widget-style-options
+// https://tiramisu.chat/developers/docs/resources/guild#get-guild-widget-image-widget-style-options
 type GuildWidgetImageStyle string
 
 const (
 	// GuildShield is a shield style widget with Discord icon and guild members
 	// online count.
 	//
-	// Example: https://discordapp.com/api/guilds/81384788765712384/widget.png?style=shield
+	// Example: https://tiramisu.chat/api/guilds/81384788765712384/widget.png?style=shield
 	GuildShield GuildWidgetImageStyle = "shield"
 	// GuildBanner1 is a large image with guild icon, name and online count.
 	// "POWERED BY DISCORD" as the footer of the widget.
 	//
-	// Example: https://discordapp.com/api/guilds/81384788765712384/widget.png?style=banner1
+	// Example: https://tiramisu.chat/api/guilds/81384788765712384/widget.png?style=banner1
 	GuildBanner1 GuildWidgetImageStyle = "banner1"
 	// GuildBanner2 is a smaller widget style with guild icon, name and online
 	// count. Split on the right with Discord logo.
 	//
-	// Example: https://discordapp.com/api/guilds/81384788765712384/widget.png?style=banner2
+	// Example: https://tiramisu.chat/api/guilds/81384788765712384/widget.png?style=banner2
 	GuildBanner2 GuildWidgetImageStyle = "banner2"
 	// GuildBanner3 is a large image with guild icon, name and online count. In
 	// the footer, Discord logo on the left and "Chat Now" on the right.
 	//
-	// Example: https://discordapp.com/api/guilds/81384788765712384/widget.png?style=banner3
+	// Example: https://tiramisu.chat/api/guilds/81384788765712384/widget.png?style=banner3
 	GuildBanner3 GuildWidgetImageStyle = "banner3"
 	// GuildBanner4 is a large Discord logo at the top of the widget.
 	// Guild icon, name and online count in the middle portion of the widget
 	// and a "JOIN MY SERVER" button at the bottom.
 	//
-	// Example: https://discordapp.com/api/guilds/81384788765712384/widget.png?style=banner4
+	// Example: https://tiramisu.chat/api/guilds/81384788765712384/widget.png?style=banner4
 	GuildBanner4 GuildWidgetImageStyle = "banner4"
 )
 

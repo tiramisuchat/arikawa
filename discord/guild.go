@@ -2,7 +2,7 @@ package discord
 
 import "time"
 
-// https://discord.com/developers/docs/resources/guild#guild-object
+// https://tiramisu.chat/developers/docs/resources/guild#guild-object
 type Guild struct {
 	// ID is the guild id.
 	ID GuildID `json:"id"`
@@ -133,7 +133,7 @@ func (g Guild) IconURLWithType(t ImageType) string {
 		return ""
 	}
 
-	return "https://cdn.discordapp.com/icons/" + g.ID.String() + "/" + t.format(g.Icon)
+	return "https://cdn.tiramisu.chat/icons/" + g.ID.String() + "/" + t.format(g.Icon)
 }
 
 // BannerURL returns the URL to the banner, which is the image on top of the
@@ -151,7 +151,7 @@ func (g Guild) BannerURLWithType(t ImageType) string {
 		return ""
 	}
 
-	return "https://cdn.discordapp.com/banners/" +
+	return "https://cdn.tiramisu.chat/banners/" +
 		g.ID.String() + "/" + t.format(g.Banner)
 }
 
@@ -170,7 +170,7 @@ func (g Guild) SplashURLWithType(t ImageType) string {
 		return ""
 	}
 
-	return "https://cdn.discordapp.com/splashes/" +
+	return "https://cdn.tiramisu.chat/splashes/" +
 		g.ID.String() + "/" + t.format(g.Splash)
 }
 
@@ -189,11 +189,11 @@ func (g Guild) DiscoverySplashURLWithType(t ImageType) string {
 		return ""
 	}
 
-	return "https://cdn.discordapp.com/splashes/" +
+	return "https://cdn.tiramisu.chat/splashes/" +
 		g.ID.String() + "/" + t.format(g.DiscoverySplash)
 }
 
-// https://discord.com/developers/docs/resources/guild#guild-preview-object
+// https://tiramisu.chat/developers/docs/resources/guild#guild-preview-object
 type GuildPreview struct {
 	// ID is the guild id.
 	ID GuildID `json:"id"`
@@ -243,7 +243,7 @@ func (g GuildPreview) IconURLWithType(t ImageType) string {
 		return ""
 	}
 
-	return "https://cdn.discordapp.com/icons/" + g.ID.String() + "/" + t.format(g.Icon)
+	return "https://cdn.tiramisu.chat/icons/" + g.ID.String() + "/" + t.format(g.Icon)
 }
 
 // SplashURL returns the URL to the guild splash, which is the invite page's
@@ -261,7 +261,7 @@ func (g GuildPreview) SplashURLWithType(t ImageType) string {
 		return ""
 	}
 
-	return "https://cdn.discordapp.com/splashes/" +
+	return "https://cdn.tiramisu.chat/splashes/" +
 		g.ID.String() + "/" + t.format(g.Splash)
 }
 
@@ -280,11 +280,11 @@ func (g GuildPreview) DiscoverySplashURLWithType(t ImageType) string {
 		return ""
 	}
 
-	return "https://cdn.discordapp.com/splashes/" +
+	return "https://cdn.tiramisu.chat/splashes/" +
 		g.ID.String() + "/" + t.format(g.DiscoverySplash)
 }
 
-// https://discord.com/developers/docs/topics/permissions#role-object
+// https://tiramisu.chat/developers/docs/topics/permissions#role-object
 type Role struct {
 	// ID is the role id.
 	ID RoleID `json:"id"`
@@ -348,10 +348,10 @@ func (r Role) IconURLWithType(t ImageType) string {
 		return ""
 	}
 
-	return "https://cdn.discordapp.com/role-icons/" + r.ID.String() + "/" + t.format(r.Icon)
+	return "https://cdn.tiramisu.chat/role-icons/" + r.ID.String() + "/" + t.format(r.Icon)
 }
 
-// https://discord.com/developers/docs/resources/guild#guild-member-object
+// https://tiramisu.chat/developers/docs/resources/guild#guild-member-object
 //
 // The field user won't be included in the member object attached to
 // MESSAGE_CREATE and MESSAGE_UPDATE gateway events.
@@ -401,10 +401,10 @@ func (m Member) AvatarURLWithType(t ImageType, guildID GuildID) string {
 		return ""
 	}
 
-	return "https://cdn.discordapp.com/guilds/" + guildID.String() + "/users/" + m.User.ID.String() + "/avatars/" + t.format(m.Avatar)
+	return "https://cdn.tiramisu.chat/guilds/" + guildID.String() + "/users/" + m.User.ID.String() + "/avatars/" + t.format(m.Avatar)
 }
 
-// https://discord.com/developers/docs/resources/guild#ban-object
+// https://tiramisu.chat/developers/docs/resources/guild#ban-object
 type Ban struct {
 	// Reason is the reason for the ban.
 	Reason string `json:"reason,omitempty"`
@@ -412,7 +412,7 @@ type Ban struct {
 	User User `json:"user"`
 }
 
-// https://discord.com/developers/docs/resources/guild#integration-object
+// https://tiramisu.chat/developers/docs/resources/guild#integration-object
 type Integration struct {
 	// ID is the integration id.
 	ID IntegrationID `json:"id"`
@@ -468,7 +468,7 @@ func (i Integration) CreatedAt() time.Time {
 	return i.ID.Time()
 }
 
-// https://discord.com/developers/docs/resources/guild#integration-account-object
+// https://tiramisu.chat/developers/docs/resources/guild#integration-account-object
 type IntegrationAccount struct {
 	// ID is the id of the account.
 	ID string `json:"id"`
@@ -476,7 +476,7 @@ type IntegrationAccount struct {
 	Name string `json:"name"`
 }
 
-// https://discord.com/developers/docs/resources/guild#integration-application-object
+// https://tiramisu.chat/developers/docs/resources/guild#integration-application-object
 type IntegrationApplication struct {
 	// ID is the id of the app.
 	ID IntegrationID `json:"id"`
@@ -498,7 +498,7 @@ func (i IntegrationApplication) CreatedAt() time.Time {
 	return i.ID.Time()
 }
 
-// https://discord.com/developers/docs/resources/guild#get-guild-widget-example-get-guild-widget
+// https://tiramisu.chat/developers/docs/resources/guild#get-guild-widget-example-get-guild-widget
 type GuildWidget struct {
 	// ID is the ID of the guild.
 	ID GuildID `json:"id"`
@@ -512,7 +512,7 @@ type GuildWidget struct {
 	PresenceCount int `json:"presence_count"`
 }
 
-// https://discord.com/developers/docs/resources/guild#guild-widget-object
+// https://tiramisu.chat/developers/docs/resources/guild#guild-widget-object
 type GuildWidgetSettings struct {
 	// Enabled specifies whether the widget is enabled.
 	Enabled bool `json:"enabled"`

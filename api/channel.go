@@ -1,9 +1,9 @@
 package api
 
 import (
-	"github.com/diamondburned/arikawa/v3/discord"
-	"github.com/diamondburned/arikawa/v3/utils/httputil"
-	"github.com/diamondburned/arikawa/v3/utils/json/option"
+	"github.com/tiramisuchat/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/utils/httputil"
+	"github.com/tiramisuchat/arikawa/v3/utils/json/option"
 )
 
 var EndpointChannels = Endpoint + "channels/"
@@ -14,7 +14,7 @@ func (c *Client) Channels(guildID discord.GuildID) ([]discord.Channel, error) {
 	return chs, c.RequestJSON(&chs, "GET", EndpointGuilds+guildID.String()+"/channels")
 }
 
-// https://discord.com/developers/docs/resources/guild#create-guild-channel-json-params
+// https://tiramisu.chat/developers/docs/resources/guild#create-guild-channel-json-params
 type CreateChannelData struct {
 	// Name is the channel name (2-100 characters).
 	//
@@ -134,7 +134,7 @@ func (c *Client) Channel(channelID discord.ChannelID) (*discord.Channel, error) 
 	return channel, c.RequestJSON(&channel, "GET", EndpointChannels+channelID.String())
 }
 
-// https://discord.com/developers/docs/resources/channel#modify-channel-json-params
+// https://tiramisu.chat/developers/docs/resources/channel#modify-channel-json-params
 type ModifyChannelData struct {
 	// Name is the 2-100 character channel name.
 	//
@@ -245,7 +245,7 @@ func (c *Client) DeleteChannel(
 	)
 }
 
-// https://discord.com/developers/docs/resources/channel#edit-channel-permissions-json-params
+// https://tiramisu.chat/developers/docs/resources/channel#edit-channel-permissions-json-params
 type EditChannelPermissionData struct {
 	// Type is either "role" or "member".
 	Type discord.OverwriteType `json:"type"`
@@ -366,9 +366,9 @@ func (c *Client) Ack(channelID discord.ChannelID, messageID discord.MessageID, a
 	)
 }
 
-// https://discord.com/developers/docs/resources/channel#start-thread-with-message-json-params
+// https://tiramisu.chat/developers/docs/resources/channel#start-thread-with-message-json-params
 // and
-// https://discord.com/developers/docs/resources/channel#start-thread-without-message-json-params
+// https://tiramisu.chat/developers/docs/resources/channel#start-thread-without-message-json-params
 type StartThreadData struct {
 	// Name is the 1-100 character channel name.
 	Name string `json:"name"`
@@ -476,7 +476,7 @@ func (c *Client) ThreadMembers(threadID discord.ChannelID) ([]discord.ThreadMemb
 	return m, c.RequestJSON(&m, "GET", EndpointChannels+threadID.String()+"/thread-members")
 }
 
-// https://discord.com/developers/docs/resources/guild#list-active-threads-response-body
+// https://tiramisu.chat/developers/docs/resources/guild#list-active-threads-response-body
 type ActiveThreads struct {
 	// Threads are the active threads, ordered by descending ID.
 	Threads []discord.Channel `json:"threads"`
@@ -492,11 +492,11 @@ func (c *Client) ActiveThreads(guildID discord.GuildID) (*ActiveThreads, error) 
 	return t, c.RequestJSON(&t, "GET", EndpointGuilds+guildID.String()+"/threads/active")
 }
 
-// https://discord.com/developers/docs/resources/channel#list-public-archived-threads-response-body
+// https://tiramisu.chat/developers/docs/resources/channel#list-public-archived-threads-response-body
 // and
-// https://discord.com/developers/docs/resources/channel#list-private-archived-threads-response-body
+// https://tiramisu.chat/developers/docs/resources/channel#list-private-archived-threads-response-body
 // and
-// https://discord.com/developers/docs/resources/channel#list-private-archived-threads-response-body
+// https://tiramisu.chat/developers/docs/resources/channel#list-private-archived-threads-response-body
 type ArchivedThread struct {
 	// Threads are the active threads, ordered by descending ArchiveTimestamp.
 	Threads []discord.Channel `json:"threads"`

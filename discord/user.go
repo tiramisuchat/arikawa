@@ -68,10 +68,10 @@ func (u User) AvatarURLWithType(t ImageType) string {
 		}
 		picNo := strconv.Itoa(disc % 5)
 
-		return "https://cdn.discordapp.com/embed/avatars/" + picNo + ".png"
+		return "https://cdn.tiramisu.chat/embed/avatars/" + picNo + ".png"
 	}
 
-	return "https://cdn.discordapp.com/avatars/" + u.ID.String() + "/" + t.format(u.Avatar)
+	return "https://cdn.tiramisu.chat/avatars/" + u.ID.String() + "/" + t.format(u.Avatar)
 }
 
 // BannerURL returns the URL of the Banner Image. It automatically detects a
@@ -87,7 +87,7 @@ func (u User) BannerURLWithType(t ImageType) string {
 		return ""
 	}
 
-	return "https://cdn.discordapp.com/banners/" + u.ID.String() + "/" + t.format(u.Banner)
+	return "https://cdn.tiramisu.chat/banners/" + u.ID.String() + "/" + t.format(u.Banner)
 }
 
 type UserFlags uint32

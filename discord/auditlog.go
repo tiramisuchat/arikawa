@@ -5,10 +5,10 @@ import (
 
 	"github.com/pkg/errors"
 
-	"github.com/diamondburned/arikawa/v3/utils/json"
+	"github.com/tiramisuchat/arikawa/v3/utils/json"
 )
 
-// https://discord.com/developers/docs/resources/audit-log#audit-log-object
+// https://tiramisu.chat/developers/docs/resources/audit-log#audit-log-object
 type AuditLog struct {
 	// Webhooks is the list of webhooks found in the audit log.
 	Webhooks []Webhook `json:"webhooks"`
@@ -23,7 +23,7 @@ type AuditLog struct {
 
 // AuditLogEntry is a single entry in the audit log.
 //
-// https://discord.com/developers/docs/resources/audit-log#audit-log-entry-object
+// https://tiramisu.chat/developers/docs/resources/audit-log#audit-log-entry-object
 type AuditLogEntry struct {
 	// ID is the id of the entry.
 	ID AuditLogEntryID `json:"id"`
@@ -51,7 +51,7 @@ func (e AuditLogEntry) CreatedAt() time.Time {
 // AuditLogEvent is the type of audit log action that occurred.
 type AuditLogEvent uint8
 
-// https://discord.com/developers/docs/resources/audit-log#audit-log-entry-object-audit-log-events
+// https://tiramisu.chat/developers/docs/resources/audit-log#audit-log-entry-object-audit-log-events
 const (
 	GuildUpdate            AuditLogEvent = 1
 	ChannelCreate          AuditLogEvent = 10
@@ -90,7 +90,7 @@ const (
 	IntegrationDelete      AuditLogEvent = 82
 )
 
-// https://discord.com/developers/docs/resources/audit-log#audit-log-entry-object-optional-audit-entry-info
+// https://tiramisu.chat/developers/docs/resources/audit-log#audit-log-entry-object-optional-audit-entry-info
 type AuditEntryInfo struct {
 	// DeleteMemberDays is the number of days after which inactive members were
 	// kicked.
@@ -180,7 +180,7 @@ func (a AuditLogChange) UnmarshalValues(old, new interface{}) error {
 
 type AuditLogChangeKey string
 
-// https://discord.com/developers/docs/resources/audit-log#audit-log-change-object-audit-log-change-key
+// https://tiramisu.chat/developers/docs/resources/audit-log#audit-log-change-object-audit-log-change-key
 const (
 	// AuditGuildName gets sent if the guild's name was changed.
 	//

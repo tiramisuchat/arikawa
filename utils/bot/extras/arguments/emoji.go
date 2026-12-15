@@ -4,8 +4,8 @@ import (
 	"errors"
 	"regexp"
 
-	"github.com/diamondburned/arikawa/v3/api/rate"
-	"github.com/diamondburned/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/api/rate"
+	"github.com/tiramisuchat/arikawa/v3/discord"
 )
 
 var (
@@ -47,7 +47,7 @@ func (e Emoji) URL() string {
 		return ""
 	}
 
-	base := "https://cdn.discordapp.com/emojis/" + e.ID.String()
+	base := "https://cdn.tiramisu.chat/emojis/" + e.ID.String()
 
 	if e.Animated {
 		return base + ".gif"

@@ -1,9 +1,9 @@
 package api
 
 import (
-	"github.com/diamondburned/arikawa/v3/discord"
-	"github.com/diamondburned/arikawa/v3/utils/httputil"
-	"github.com/diamondburned/arikawa/v3/utils/json/option"
+	"github.com/tiramisuchat/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/utils/httputil"
+	"github.com/tiramisuchat/arikawa/v3/utils/json/option"
 )
 
 var EndpointInvites = Endpoint + "invites/"
@@ -56,7 +56,7 @@ func (c *Client) GuildInvites(guildID discord.GuildID) ([]discord.Invite, error)
 		EndpointGuilds+guildID.String()+"/invites")
 }
 
-// https://discord.com/developers/docs/resources/channel#create-channel-invite-json-params
+// https://tiramisu.chat/developers/docs/resources/channel#create-channel-invite-json-params
 type CreateInviteData struct {
 	// MaxAge is the duration of invite in seconds before expiry, or 0 for
 	// never.

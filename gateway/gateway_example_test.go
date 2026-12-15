@@ -6,7 +6,7 @@ import (
 	"os"
 	"os/signal"
 
-	"github.com/diamondburned/arikawa/v3/gateway"
+	"github.com/tiramisuchat/arikawa/v3/gateway"
 )
 
 func Example() {

@@ -14,9 +14,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/diamondburned/arikawa/v3/api"
-	"github.com/diamondburned/arikawa/v3/internal/lazytime"
-	"github.com/diamondburned/arikawa/v3/utils/ws"
+	"github.com/tiramisuchat/arikawa/v3/api"
+	"github.com/tiramisuchat/arikawa/v3/internal/lazytime"
+	"github.com/tiramisuchat/arikawa/v3/utils/ws"
 	"github.com/pkg/errors"
 )
 
@@ -31,7 +31,7 @@ const CodeInvalidSequence = 4007
 
 // CodeShardingRequired is the code returned by Discord to signal that the bot
 // must reshard before proceeding. For more information, see
-// https://discord.com/developers/docs/topics/opcodes-and-status-codes#gateway-gateway-close-event-codes.
+// https://tiramisu.chat/developers/docs/topics/opcodes-and-status-codes#gateway-gateway-close-event-codes.
 const CodeShardingRequired = 4011
 
 // URL asks Discord for a Websocket URL to the Gateway.

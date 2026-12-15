@@ -6,16 +6,16 @@ import (
 
 	"github.com/pkg/errors"
 
-	"github.com/diamondburned/arikawa/v3/discord"
-	"github.com/diamondburned/arikawa/v3/utils/json/option"
-	"github.com/diamondburned/arikawa/v3/utils/sendpart"
+	"github.com/tiramisuchat/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/utils/json/option"
+	"github.com/tiramisuchat/arikawa/v3/utils/sendpart"
 )
 
 var EndpointInteractions = Endpoint + "interactions/"
 
 type InteractionResponseType uint
 
-// https://discord.com/developers/docs/interactions/slash-commands#interaction-response-object-interaction-callback-type
+// https://tiramisu.chat/developers/docs/interactions/slash-commands#interaction-response-object-interaction-callback-type
 const (
 	PongInteraction InteractionResponseType = iota + 1
 	_
@@ -31,7 +31,7 @@ const (
 // InteractionResponseFlags implements flags for an
 // InteractionApplicationCommandCallbackData.
 //
-// https://discord.com/developers/docs/interactions/slash-commands#interaction-response-object-interaction-application-command-callback-data-flags
+// https://tiramisu.chat/developers/docs/interactions/slash-commands#interaction-response-object-interaction-application-command-callback-data-flags
 type InteractionResponseFlags uint
 
 const EphemeralResponse InteractionResponseFlags = 64

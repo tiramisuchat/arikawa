@@ -5,12 +5,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/diamondburned/arikawa/v3/utils/json"
+	"github.com/tiramisuchat/arikawa/v3/utils/json"
 )
 
 // Channel represents a guild or DM channel within Discord.
 //
-// https://discord.com/developers/docs/resources/channel#channel-object
+// https://tiramisu.chat/developers/docs/resources/channel#channel-object
 type Channel struct {
 	// ID is the id of this channel.
 	ID ChannelID `json:"id"`
@@ -107,7 +107,7 @@ func (ch *Channel) UnmarshalJSON(data []byte) error {
 	// actually 1 aka. AutoVideoQuality, and they just didn't bother to send
 	// it.
 	// Refer to:
-	// https://discord.com/developers/docs/resources/channel#channel-object-channel-structure
+	// https://tiramisu.chat/developers/docs/resources/channel#channel-object-channel-structure
 	if ch.VideoQualityMode == 0 {
 		ch.VideoQualityMode = 1
 	}
@@ -140,13 +140,13 @@ func (ch Channel) IconURLWithType(t ImageType) string {
 		return ""
 	}
 
-	return "https://cdn.discordapp.com/channel-icons/" +
+	return "https://cdn.tiramisu.chat/channel-icons/" +
 		ch.ID.String() + "/" + t.format(ch.Icon)
 }
 
 // ChannelType describes the type of the channel.
 //
-// https://discord.com/developers/docs/resources/channel#channel-object-channel-types
+// https://tiramisu.chat/developers/docs/resources/channel#channel-object-channel-types
 type ChannelType uint16
 
 const (
@@ -183,7 +183,7 @@ const (
 	GuildStageVoice
 )
 
-// https://discord.com/developers/docs/resources/channel#overwrite-object
+// https://tiramisu.chat/developers/docs/resources/channel#overwrite-object
 type Overwrite struct {
 	// ID is the role or user id.
 	ID Snowflake `json:"id"`
@@ -235,7 +235,7 @@ func (otype *OverwriteType) UnmarshalJSON(b []byte) error {
 
 type VideoQualityMode uint8
 
-// https://discord.com/developers/docs/resources/channel#channel-object-video-quality-modes
+// https://tiramisu.chat/developers/docs/resources/channel#channel-object-video-quality-modes
 const (
 	AutoVideoQuality VideoQualityMode = iota + 1
 	FullVideoQuality
@@ -244,7 +244,7 @@ const (
 // ThreadMetadata contains a number of thread-specific channel fields that are
 // not needed by other channel types.
 //
-// https://discord.com/developers/docs/resources/channel#thread-metadata-object
+// https://tiramisu.chat/developers/docs/resources/channel#thread-metadata-object
 type ThreadMetadata struct {
 	// Archived specifies whether the thread is archived.
 	Archived bool `json:"archived"`

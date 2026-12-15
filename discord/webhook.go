@@ -4,7 +4,7 @@ import "time"
 
 // Webhook is used to represent a webhook.
 //
-// https://discord.com/developers/docs/resources/webhook#webhook-object
+// https://tiramisu.chat/developers/docs/resources/webhook#webhook-object
 type Webhook struct {
 	// ID is the id of the webhook.
 	ID WebhookID `json:"id"`

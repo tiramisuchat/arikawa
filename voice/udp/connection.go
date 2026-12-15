@@ -89,7 +89,7 @@ func DialConnectionCustom(
 		return nil, errors.Wrap(err, "failed to dial host")
 	}
 
-	// https://discord.com/developers/docs/topics/voice-connections#ip-discovery
+	// https://tiramisu.chat/developers/docs/topics/voice-connections#ip-discovery
 	ssrcBuffer := [70]byte{
 		0x1, 0x2,
 	}
@@ -119,7 +119,7 @@ func DialConnectionCustom(
 	ip := ipbody[:nullPos]
 	port := binary.LittleEndian.Uint16(ipBuffer[68:70])
 
-	// https://discord.com/developers/docs/topics/voice-connections#encrypting-and-sending-voice
+	// https://tiramisu.chat/developers/docs/topics/voice-connections#encrypting-and-sending-voice
 	packet := [12]byte{
 		0: 0x80, // Version + Flags
 		1: 0x78, // Payload Type

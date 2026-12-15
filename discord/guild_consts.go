@@ -1,7 +1,7 @@
 package discord
 
 import (
-	"github.com/diamondburned/arikawa/v3/utils/json/enum"
+	"github.com/tiramisuchat/arikawa/v3/utils/json/enum"
 )
 
 // Guild.MaxPresences is this value when it's 0.
@@ -12,7 +12,7 @@ const DefaultMaxPresences = 25000
 // NitroBoost is the premium tier (Server Boost level).
 type NitroBoost uint8
 
-// https://discord.com/developers/docs/resources/guild#guild-object-premium-tier
+// https://tiramisu.chat/developers/docs/resources/guild#guild-object-premium-tier
 const (
 	NoNitroLevel NitroBoost = iota
 	NitroLevel1
@@ -23,7 +23,7 @@ const (
 // MFALevel is the required MFA level for a guild.
 type MFALevel uint8
 
-// https://discord.com/developers/docs/resources/guild#guild-object-mfa-level
+// https://tiramisu.chat/developers/docs/resources/guild#guild-object-mfa-level
 const (
 	NoMFA MFALevel = iota
 	ElevatedMFA
@@ -31,7 +31,7 @@ const (
 
 type SystemChannelFlags uint8
 
-// https://discord.com/developers/docs/resources/guild#guild-object-system-channel-flags
+// https://tiramisu.chat/developers/docs/resources/guild#guild-object-system-channel-flags
 const (
 	// SuppressJoinNotifications suppresses member join notifications.
 	SuppressJoinNotifications SystemChannelFlags = 1 << iota
@@ -41,7 +41,7 @@ const (
 
 type GuildFeature string
 
-// https://discord.com/developers/docs/resources/guild#guild-object-guild-features
+// https://tiramisu.chat/developers/docs/resources/guild#guild-object-guild-features
 const (
 	// InviteSplash is set, if the guild has access to set an invite splash
 	// background.
@@ -81,7 +81,7 @@ type ExplicitFilter enum.Enum
 // This should only be used on nullable fields.
 const NullExplicitFilter ExplicitFilter = enum.Null
 
-// https://discord.com/developers/docs/resources/guild#guild-object-explicit-content-filter-level
+// https://tiramisu.chat/developers/docs/resources/guild#guild-object-explicit-content-filter-level
 const (
 	// NoContentFilter disables content filtering for the guild.
 	NoContentFilter ExplicitFilter = iota
@@ -109,7 +109,7 @@ type Notification enum.Enum
 // This should only be used on nullable fields.
 const NullNotification Notification = enum.Null
 
-// https://discord.com/developers/docs/resources/guild#guild-object-default-message-notification-level
+// https://tiramisu.chat/developers/docs/resources/guild#guild-object-default-message-notification-level
 const (
 	// AllMessages sends notifications for all messages.
 	AllMessages Notification = iota
@@ -133,7 +133,7 @@ type Verification enum.Enum
 // This should only be used on nullable fields.
 const NullVerification Verification = enum.Null
 
-// https://discord.com/developers/docs/resources/guild#guild-object-verification-level
+// https://tiramisu.chat/developers/docs/resources/guild#guild-object-verification-level
 const (
 	// NoVerification required no verification.
 	NoVerification Verification = iota
@@ -171,7 +171,7 @@ const (
 // ExpireBehavior is the integration expire behavior that regulates what happens, if a subscriber expires.
 type ExpireBehavior uint8
 
-// https://discord.com/developers/docs/resources/guild#integration-object-integration-expire-behaviors
+// https://tiramisu.chat/developers/docs/resources/guild#integration-object-integration-expire-behaviors
 const (
 	// RemoveRole removes the role of the subscriber.
 	RemoveRole ExpireBehavior = iota

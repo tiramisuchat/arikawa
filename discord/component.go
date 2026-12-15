@@ -3,8 +3,8 @@ package discord
 import (
 	"fmt"
 
-	"github.com/diamondburned/arikawa/v3/utils/json"
-	"github.com/diamondburned/arikawa/v3/utils/json/option"
+	"github.com/tiramisuchat/arikawa/v3/utils/json"
+	"github.com/tiramisuchat/arikawa/v3/utils/json/option"
 	"github.com/pkg/errors"
 )
 

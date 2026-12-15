@@ -3,14 +3,14 @@ package discord
 import (
 	"strings"
 
-	"github.com/diamondburned/arikawa/v3/utils/json"
+	"github.com/tiramisuchat/arikawa/v3/utils/json"
 	"github.com/pkg/errors"
 )
 
 // InteractionEvent describes the full incoming interaction event. It may be a
 // gateway event or a webhook event.
 //
-// https://discord.com/developers/docs/topics/gateway#interactions
+// https://tiramisu.chat/developers/docs/topics/gateway#interactions
 type InteractionEvent struct {
 	ID        InteractionID   `json:"id"`
 	Data      InteractionData `json:"data"`

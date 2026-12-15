@@ -3,7 +3,7 @@ package infer
 import (
 	"testing"
 
-	"github.com/diamondburned/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/discord"
 )
 
 type hasID struct {

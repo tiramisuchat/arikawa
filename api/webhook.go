@@ -1,14 +1,14 @@
 package api
 
 import (
-	"github.com/diamondburned/arikawa/v3/discord"
-	"github.com/diamondburned/arikawa/v3/utils/httputil"
-	"github.com/diamondburned/arikawa/v3/utils/json/option"
+	"github.com/tiramisuchat/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/utils/httputil"
+	"github.com/tiramisuchat/arikawa/v3/utils/json/option"
 )
 
 var EndpointWebhooks = Endpoint + "webhooks/"
 
-// https://discord.com/developers/docs/resources/webhook#create-webhook-json-params
+// https://tiramisu.chat/developers/docs/resources/webhook#create-webhook-json-params
 type CreateWebhookData struct {
 	// Name is the name of the webhook (1-80 characters).
 	Name string `json:"name"`
@@ -54,7 +54,7 @@ func (c *Client) Webhook(webhookID discord.WebhookID) (*discord.Webhook, error) 
 	return w, c.RequestJSON(&w, "GET", EndpointWebhooks+webhookID.String())
 }
 
-// https://discord.com/developers/docs/resources/webhook#modify-webhook-json-params
+// https://tiramisu.chat/developers/docs/resources/webhook#modify-webhook-json-params
 type ModifyWebhookData struct {
 	// Name is the default name of the webhook.
 	Name option.String `json:"name,omitempty"`

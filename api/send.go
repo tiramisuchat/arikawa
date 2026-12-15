@@ -6,9 +6,9 @@ import (
 
 	"github.com/pkg/errors"
 
-	"github.com/diamondburned/arikawa/v3/discord"
-	"github.com/diamondburned/arikawa/v3/utils/json/option"
-	"github.com/diamondburned/arikawa/v3/utils/sendpart"
+	"github.com/tiramisuchat/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/utils/json/option"
+	"github.com/tiramisuchat/arikawa/v3/utils/sendpart"
 )
 
 const AttachmentSpoilerPrefix = "SPOILER_"
@@ -33,7 +33,7 @@ const AttachmentSpoilerPrefix = "SPOILER_"
 // Discord parse it completely, meaning they would be mutually exclusive with
 // Roles and Users.
 //
-// https://discord.com/developers/docs/resources/channel#allowed-mentions-object
+// https://tiramisu.chat/developers/docs/resources/channel#allowed-mentions-object
 type AllowedMentions struct {
 	// Parse is an array of allowed mention types to parse from the content.
 	Parse []AllowedMentionType `json:"parse"`
@@ -51,7 +51,7 @@ type AllowedMentions struct {
 // unintentional @everyone mention.
 type AllowedMentionType string
 
-// https://discord.com/developers/docs/resources/channel#allowed-mentions-object-allowed-mention-types
+// https://tiramisu.chat/developers/docs/resources/channel#allowed-mentions-object-allowed-mention-types
 const (
 	// AllowRoleMention makes Discord parse roles in the content.
 	AllowRoleMention AllowedMentionType = "roles"

@@ -3,7 +3,7 @@ package discord
 // Invite represents a code that when used, adds a user to a guild or group
 // DM channel.
 //
-// https://discord.com/developers/docs/resources/invite#invite-object
+// https://tiramisu.chat/developers/docs/resources/invite#invite-object
 type Invite struct {
 	// Code is the invite code (unique ID).
 	Code string `json:"code"`
@@ -34,15 +34,15 @@ type Invite struct {
 
 // URL returns a Discord invite URL linking to the invite.
 func (i Invite) URL() string {
-	return "https://discord.gg/" + i.Code
+	return "https://tira.social/" + i.Code
 }
 
 // LongURL returns a long-form Discord invite URL linking to the invite.
 func (i Invite) LongURL() string {
-	return "https://discord.com/invite/" + i.Code
+	return "https://tira.social/" + i.Code
 }
 
-// https://discord.com/developers/docs/resources/invite#invite-object-target-user-types
+// https://tiramisu.chat/developers/docs/resources/invite#invite-object-target-user-types
 type InviteUserType uint8
 
 const (
@@ -52,7 +52,7 @@ const (
 
 // Extra information about an invite, will extend the invite object.
 //
-// https://discord.com/developers/docs/resources/invite#invite-metadata-object
+// https://tiramisu.chat/developers/docs/resources/invite#invite-metadata-object
 type InviteMetadata struct {
 	// Number of times this invite has been used
 	Uses int `json:"uses"`

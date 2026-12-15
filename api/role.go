@@ -1,9 +1,9 @@
 package api
 
 import (
-	"github.com/diamondburned/arikawa/v3/discord"
-	"github.com/diamondburned/arikawa/v3/utils/httputil"
-	"github.com/diamondburned/arikawa/v3/utils/json/option"
+	"github.com/tiramisuchat/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/utils/httputil"
+	"github.com/tiramisuchat/arikawa/v3/utils/json/option"
 )
 
 type AddRoleData struct {
@@ -46,7 +46,7 @@ func (c *Client) Roles(guildID discord.GuildID) ([]discord.Role, error) {
 	return roles, c.RequestJSON(&roles, "GET", EndpointGuilds+guildID.String()+"/roles")
 }
 
-// https://discord.com/developers/docs/resources/guild#create-guild-role-json-params
+// https://tiramisu.chat/developers/docs/resources/guild#create-guild-role-json-params
 type CreateRoleData struct {
 	// Name is the 	name of the role.
 	//
@@ -103,7 +103,7 @@ type (
 		AuditLogReason
 	}
 
-	// https://discord.com/developers/docs/resources/guild#modify-guild-role-positions-json-params
+	// https://tiramisu.chat/developers/docs/resources/guild#modify-guild-role-positions-json-params
 	MoveRoleData struct {
 		// ID is the id of the role.
 		ID discord.RoleID `json:"id"`
@@ -126,7 +126,7 @@ func (c *Client) MoveRoles(guildID discord.GuildID, data MoveRolesData) ([]disco
 	)
 }
 
-// https://discord.com/developers/docs/resources/guild#modify-guild-role-json-params
+// https://tiramisu.chat/developers/docs/resources/guild#modify-guild-role-json-params
 type ModifyRoleData struct {
 	// Name is the 	name of the role.
 	Name option.NullableString `json:"name,omitempty"`

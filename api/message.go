@@ -6,11 +6,11 @@ import (
 
 	"github.com/pkg/errors"
 
-	"github.com/diamondburned/arikawa/v3/discord"
-	"github.com/diamondburned/arikawa/v3/internal/intmath"
-	"github.com/diamondburned/arikawa/v3/utils/httputil"
-	"github.com/diamondburned/arikawa/v3/utils/json/option"
-	"github.com/diamondburned/arikawa/v3/utils/sendpart"
+	"github.com/tiramisuchat/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/internal/intmath"
+	"github.com/tiramisuchat/arikawa/v3/utils/httputil"
+	"github.com/tiramisuchat/arikawa/v3/utils/json/option"
+	"github.com/tiramisuchat/arikawa/v3/utils/sendpart"
 )
 
 const (
@@ -280,7 +280,7 @@ func (c *Client) SendMessageReply(
 	return c.SendMessageComplex(channelID, data)
 }
 
-// https://discord.com/developers/docs/resources/channel#edit-message
+// https://tiramisu.chat/developers/docs/resources/channel#edit-message
 type EditMessageData struct {
 	// Content is the new message contents (up to 2000 characters).
 	Content option.NullableString `json:"content,omitempty"`

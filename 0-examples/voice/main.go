@@ -11,10 +11,10 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/diamondburned/arikawa/v3/discord"
-	"github.com/diamondburned/arikawa/v3/state"
-	"github.com/diamondburned/arikawa/v3/voice"
-	"github.com/diamondburned/arikawa/v3/voice/udp"
+	"github.com/tiramisuchat/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/state"
+	"github.com/tiramisuchat/arikawa/v3/voice"
+	"github.com/tiramisuchat/arikawa/v3/voice/udp"
 	"github.com/diamondburned/oggreader"
 	"github.com/pkg/errors"
 )

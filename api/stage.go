@@ -1,13 +1,13 @@
 package api
 
 import (
-	"github.com/diamondburned/arikawa/v3/discord"
-	"github.com/diamondburned/arikawa/v3/utils/httputil"
+	"github.com/tiramisuchat/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/utils/httputil"
 )
 
 var EndpointStageInstances = Endpoint + "stage-instances/"
 
-// https://discord.com/developers/docs/resources/stage-instance#create-stage-instance-json-params
+// https://tiramisu.chat/developers/docs/resources/stage-instance#create-stage-instance-json-params
 type CreateStageInstanceData struct {
 	// ChannelID is the id of the Stage channel.
 	ChannelID discord.ChannelID `json:"channel_id"`
@@ -36,7 +36,7 @@ func (c *Client) CreateStageInstance(
 	)
 }
 
-// https://discord.com/developers/docs/resources/stage-instance#update-stage-instance-json-params
+// https://tiramisu.chat/developers/docs/resources/stage-instance#update-stage-instance-json-params
 type UpdateStageInstanceData struct {
 	// Topic is the topic of the Stage instance (1-120 characters).
 	Topic string `json:"topic,omitempty"`

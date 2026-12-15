@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/diamondburned/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/discord"
 	"github.com/pkg/errors"
 )
 

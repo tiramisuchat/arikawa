@@ -1,8 +1,8 @@
 package api
 
 import (
-	"github.com/diamondburned/arikawa/v3/discord"
-	"github.com/diamondburned/arikawa/v3/utils/httputil"
+	"github.com/tiramisuchat/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/utils/httputil"
 )
 
 // Emojis returns a list of emoji objects for the given guild.
@@ -18,7 +18,7 @@ func (c *Client) Emoji(guildID discord.GuildID, emojiID discord.EmojiID) (*disco
 		EndpointGuilds+guildID.String()+"/emojis/"+emojiID.String())
 }
 
-// https://discord.com/developers/docs/resources/emoji#create-guild-emoji-json-params
+// https://tiramisu.chat/developers/docs/resources/emoji#create-guild-emoji-json-params
 type CreateEmojiData struct {
 	// Name is the name of the emoji.
 	Name string `json:"name"`
@@ -52,7 +52,7 @@ func (c *Client) CreateEmoji(
 	)
 }
 
-// https://discord.com/developers/docs/resources/emoji#modify-guild-emoji-json-params
+// https://tiramisu.chat/developers/docs/resources/emoji#modify-guild-emoji-json-params
 type ModifyEmojiData struct {
 	// Name is the name of the emoji.
 	Name string `json:"name,omitempty"`

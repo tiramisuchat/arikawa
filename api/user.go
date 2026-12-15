@@ -1,9 +1,9 @@
 package api
 
 import (
-	"github.com/diamondburned/arikawa/v3/discord"
-	"github.com/diamondburned/arikawa/v3/utils/httputil"
-	"github.com/diamondburned/arikawa/v3/utils/json/option"
+	"github.com/tiramisuchat/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/utils/httputil"
+	"github.com/tiramisuchat/arikawa/v3/utils/json/option"
 )
 
 var (
@@ -25,7 +25,7 @@ func (c *Client) Me() (*discord.User, error) {
 	return me, c.RequestJSON(&me, "GET", EndpointMe)
 }
 
-// https://discord.com/developers/docs/resources/user#modify-current-user-json-params
+// https://tiramisu.chat/developers/docs/resources/user#modify-current-user-json-params
 type ModifyCurrentUserData struct {
 	// Username is the user's username, if changed may cause the user's
 	// discriminator to be randomized.

@@ -3,8 +3,8 @@ package api
 import (
 	"encoding/json"
 
-	"github.com/diamondburned/arikawa/v3/discord"
-	"github.com/diamondburned/arikawa/v3/utils/httputil"
+	"github.com/tiramisuchat/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/utils/httputil"
 )
 
 var EndpointApplications = Endpoint + "applications/"
@@ -19,7 +19,7 @@ func (c *Client) CurrentApplication() (*discord.Application, error) {
 	)
 }
 
-// https://discord.com/developers/docs/interactions/application-commands#create-global-application-command
+// https://tiramisu.chat/developers/docs/interactions/application-commands#create-global-application-command
 type CreateCommandData struct {
 	Name                     string                 `json:"name"`
 	NameLocalizations        discord.StringLocales  `json:"name_localizations,omitempty"`
@@ -263,7 +263,7 @@ func (c *Client) EditCommandPermissions(
 	)
 }
 
-// https://discord.com/developers/docs/interactions/slash-commands#application-command-permissions-object-guild-application-command-permissions-structure
+// https://tiramisu.chat/developers/docs/interactions/slash-commands#application-command-permissions-object-guild-application-command-permissions-structure
 type BatchEditCommandPermissionsData struct {
 	ID          discord.CommandID            `json:"id"`
 	Permissions []discord.CommandPermissions `json:"permissions"`

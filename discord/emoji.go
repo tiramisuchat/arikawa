@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-// https://discord.com/developers/docs/resources/emoji#emoji-object
+// https://tiramisu.chat/developers/docs/resources/emoji#emoji-object
 type Emoji struct {
 	// ID is the ID of the Emoji.
 	// The ID will be NullSnowflake, if the Emoji is a Unicode emoji.
@@ -84,7 +84,7 @@ func (e Emoji) EmojiURLWithType(t ImageType) string {
 		return e.EmojiURL()
 	}
 
-	return "https://cdn.discordapp.com/emojis/" + t.format(e.ID.String())
+	return "https://cdn.tiramisu.chat/emojis/" + t.format(e.ID.String())
 }
 
 // APIEmoji represents an emoji identifier string formatted to be used with the

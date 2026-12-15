@@ -25,7 +25,7 @@ func TestEmojiRune(t *testing.T) {
 
 func TestEmojiCustom(t *testing.T) {
 	const emoji = "<:StareNeutral:612368399732965376>"
-	const url = "https://cdn.discordapp.com/emojis/612368399732965376.png"
+	const url = "https://cdn.tiramisu.chat/emojis/612368399732965376.png"
 
 	e := Emoji{}
 	if err := e.Parse(emoji); err != nil {
@@ -47,7 +47,7 @@ func TestEmojiCustom(t *testing.T) {
 
 func TestEmojiAnimated(t *testing.T) {
 	const emoji = "<a:StareNodGIF:614322540332056577>"
-	const url = "https://cdn.discordapp.com/emojis/614322540332056577.gif"
+	const url = "https://cdn.tiramisu.chat/emojis/614322540332056577.gif"
 
 	e := Emoji{}
 	if err := e.Parse(emoji); err != nil {

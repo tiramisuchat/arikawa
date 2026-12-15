@@ -2,7 +2,7 @@ package discord
 
 // A StageInstance holds information about a live stage instance.
 //
-// https://discord.com/developers/docs/resources/stage-instance#stage-instance-object
+// https://tiramisu.chat/developers/docs/resources/stage-instance#stage-instance-object
 type StageInstance struct {
 	// ID is the id of this Stage instance.
 	ID StageID `json:"id"`
@@ -20,7 +20,7 @@ type StageInstance struct {
 
 type PrivacyLevel int
 
-// https://discord.com/developers/docs/resources/stage-instance#stage-instance-object-privacy-level
+// https://tiramisu.chat/developers/docs/resources/stage-instance#stage-instance-object-privacy-level
 const (
 	// PublicStage is used if a StageInstance instance is visible publicly, such as on
 	// StageInstance discovery.

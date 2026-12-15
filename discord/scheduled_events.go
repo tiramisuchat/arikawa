@@ -2,7 +2,7 @@ package discord
 
 // EventStatus describes the different statuses GuildScheduledEvent can be.
 //
-// https://discord.com/developers/docs/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-status
+// https://tiramisu.chat/developers/docs/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-status
 type EventStatus int
 
 const (
@@ -23,7 +23,7 @@ const (
 
 // ScheduledEventPrivacy describes the privacy levels of GuildScheduledEvent.
 //
-// https://discord.com/developers/docs/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-privacy-level
+// https://tiramisu.chat/developers/docs/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-privacy-level
 type ScheduledEventPrivacyLevel int
 
 const (
@@ -33,7 +33,7 @@ const (
 
 // GuildScheduledEvent describes the scheduled event structure.
 //
-// https://discord.com/developers/docs/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-structure
+// https://tiramisu.chat/developers/docs/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-structure
 type GuildScheduledEvent struct {
 	// ID is the id of the scheduled event.
 	ID EventID `json:"id"`

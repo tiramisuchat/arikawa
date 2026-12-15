@@ -4,7 +4,7 @@ import (
 	"errors"
 	"regexp"
 
-	"github.com/diamondburned/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/discord"
 )
 
 // (empty) so it matches standard links
@@ -32,7 +32,7 @@ func (url *MessageURL) Parse(arg string) error {
 }
 
 func (url *MessageURL) Usage() string {
-	return "https\u200b://discordapp.com/channels/\\*/\\*/\\*"
+	return "https\u200b://tiramisu.chat/channels/\\*/\\*/\\*"
 }
 
 // ParseMessageURL parses the MessageURL into a smartlink

@@ -5,19 +5,19 @@ import (
 	"sync"
 	"time"
 
-	"github.com/diamondburned/arikawa/v3/state"
-	"github.com/diamondburned/arikawa/v3/utils/handler"
-	"github.com/diamondburned/arikawa/v3/utils/ws/ophandler"
+	"github.com/tiramisuchat/arikawa/v3/state"
+	"github.com/tiramisuchat/arikawa/v3/utils/handler"
+	"github.com/tiramisuchat/arikawa/v3/utils/ws/ophandler"
 
 	"github.com/pkg/errors"
 
-	"github.com/diamondburned/arikawa/v3/discord"
-	"github.com/diamondburned/arikawa/v3/gateway"
-	"github.com/diamondburned/arikawa/v3/internal/moreatomic"
-	"github.com/diamondburned/arikawa/v3/session"
-	"github.com/diamondburned/arikawa/v3/utils/ws"
-	"github.com/diamondburned/arikawa/v3/voice/udp"
-	"github.com/diamondburned/arikawa/v3/voice/voicegateway"
+	"github.com/tiramisuchat/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/gateway"
+	"github.com/tiramisuchat/arikawa/v3/internal/moreatomic"
+	"github.com/tiramisuchat/arikawa/v3/session"
+	"github.com/tiramisuchat/arikawa/v3/utils/ws"
+	"github.com/tiramisuchat/arikawa/v3/voice/udp"
+	"github.com/tiramisuchat/arikawa/v3/voice/voicegateway"
 )
 
 // Protocol is the encryption protocol that this library uses.
@@ -271,7 +271,7 @@ func (s *Session) JoinChannel(ctx context.Context, chID discord.ChannelID, mute,
 	// Ensure gateway and voiceUDP are already closed.
 	s.ensureClosed()
 
-	// https://discord.com/developers/docs/topics/voice-connections#retrieving-voice-server-information
+	// https://tiramisu.chat/developers/docs/topics/voice-connections#retrieving-voice-server-information
 	// Send a Voice State Update event to the gateway.
 	data := &gateway.UpdateVoiceStateCommand{
 		GuildID:   s.state.GuildID,
@@ -325,7 +325,7 @@ func (s *Session) JoinChannel(ctx context.Context, chID discord.ChannelID, mute,
 func (s *Session) askDiscord(
 	ctx context.Context, data *gateway.UpdateVoiceStateCommand, chs waitEventChs) error {
 
-	// https://discord.com/developers/docs/topics/voice-connections#retrieving-voice-server-information
+	// https://tiramisu.chat/developers/docs/topics/voice-connections#retrieving-voice-server-information
 	// Send a Voice State Update event to the gateway.
 	if err := s.session.Gateway().Send(ctx, data); err != nil {
 		return errors.Wrap(err, "failed to send Voice State Update event")

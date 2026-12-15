@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/diamondburned/arikawa/v3/utils/ws"
+	"github.com/tiramisuchat/arikawa/v3/utils/ws"
 	"github.com/pkg/errors"
 )
 

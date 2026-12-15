@@ -17,8 +17,8 @@ import (
 
 	"github.com/pkg/errors"
 
-	"github.com/diamondburned/arikawa/v3/discord"
-	"github.com/diamondburned/arikawa/v3/utils/ws"
+	"github.com/tiramisuchat/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/utils/ws"
 )
 
 // Version represents the current version of the Discord Gateway Gateway this package uses.
@@ -76,7 +76,7 @@ var DefaultGatewayOpts = ws.GatewayOpts{
 
 // New creates a new voice gateway.
 func New(state State) *Gateway {
-	// https://discord.com/developers/docs/topics/voice-connections#establishing-a-voice-websocket-connection
+	// https://tiramisu.chat/developers/docs/topics/voice-connections#establishing-a-voice-websocket-connection
 	endpoint := "wss://" + strings.TrimSuffix(state.Endpoint, ":80") + "/?v=" + Version
 
 	gw := ws.NewGateway(

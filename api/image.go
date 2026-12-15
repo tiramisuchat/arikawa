@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/diamondburned/arikawa/v3/utils/json"
+	"github.com/tiramisuchat/arikawa/v3/utils/json"
 	"github.com/pkg/errors"
 )
 
@@ -23,7 +23,7 @@ func (err ImageTooLargeError) Error() string {
 }
 
 // Image wraps around the Data URI Scheme that Discord uses:
-// https://discord.com/developers/docs/reference#image-data
+// https://tiramisu.chat/developers/docs/reference#image-data
 type Image struct {
 	// ContentType is optional and will be automatically detected. However, it
 	// should always return "image/jpeg," "image/png" or "image/gif".

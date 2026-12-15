@@ -4,8 +4,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/diamondburned/arikawa/v3/discord"
-	"github.com/diamondburned/arikawa/v3/utils/ws"
+	"github.com/tiramisuchat/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/utils/ws"
 )
 
 //go:generate go run ../utils/cmd/genevent -o event_methods.go
@@ -49,7 +49,7 @@ type ReconnectEvent struct{}
 
 // HelloEvent is an event for Op 10.
 //
-// https://discord.com/developers/docs/topics/gateway#connecting-and-resuming
+// https://tiramisu.chat/developers/docs/topics/gateway#connecting-and-resuming
 type HelloEvent struct {
 	HeartbeatInterval discord.Milliseconds `json:"heartbeat_interval"`
 }
@@ -66,7 +66,7 @@ type ResumeCommand struct {
 // InvalidSessionEvent is an event for Op 9. It indicates if the event is
 // resumable.
 //
-// https://discord.com/developers/docs/topics/gateway#connecting-and-resuming
+// https://tiramisu.chat/developers/docs/topics/gateway#connecting-and-resuming
 type InvalidSessionEvent bool
 
 // RequestGuildMembersCommand is a command for Op 8.
@@ -119,21 +119,21 @@ type ResumedEvent struct{}
 
 // ChannelCreateEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#channels
+// https://tiramisu.chat/developers/docs/topics/gateway#channels
 type ChannelCreateEvent struct {
 	discord.Channel
 }
 
 // ChannelUpdateEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#channels
+// https://tiramisu.chat/developers/docs/topics/gateway#channels
 type ChannelUpdateEvent struct {
 	discord.Channel
 }
 
 // ChannelDeleteEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#channels
+// https://tiramisu.chat/developers/docs/topics/gateway#channels
 type ChannelDeleteEvent struct {
 	discord.Channel
 }
@@ -220,7 +220,7 @@ type ThreadMembersUpdateEvent struct {
 
 // GuildCreateEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#guilds
+// https://tiramisu.chat/developers/docs/topics/gateway#guilds
 type GuildCreateEvent struct {
 	discord.Guild
 
@@ -238,14 +238,14 @@ type GuildCreateEvent struct {
 
 // GuildUpdateEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#guilds
+// https://tiramisu.chat/developers/docs/topics/gateway#guilds
 type GuildUpdateEvent struct {
 	discord.Guild
 }
 
 // GuildDeleteEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#guilds
+// https://tiramisu.chat/developers/docs/topics/gateway#guilds
 type GuildDeleteEvent struct {
 	ID discord.GuildID `json:"id"`
 	// Unavailable if false == removed
@@ -254,7 +254,7 @@ type GuildDeleteEvent struct {
 
 // GuildBanAddEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#guilds
+// https://tiramisu.chat/developers/docs/topics/gateway#guilds
 type GuildBanAddEvent struct {
 	GuildID discord.GuildID `json:"guild_id"`
 	User    discord.User    `json:"user"`
@@ -262,7 +262,7 @@ type GuildBanAddEvent struct {
 
 // GuildBanRemoveEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#guilds
+// https://tiramisu.chat/developers/docs/topics/gateway#guilds
 type GuildBanRemoveEvent struct {
 	GuildID discord.GuildID `json:"guild_id"`
 	User    discord.User    `json:"user"`
@@ -270,7 +270,7 @@ type GuildBanRemoveEvent struct {
 
 // GuildEmojisUpdateEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#guilds
+// https://tiramisu.chat/developers/docs/topics/gateway#guilds
 type GuildEmojisUpdateEvent struct {
 	GuildID discord.GuildID `json:"guild_id"`
 	Emojis  []discord.Emoji `json:"emojis"`
@@ -278,14 +278,14 @@ type GuildEmojisUpdateEvent struct {
 
 // GuildIntegrationsUpdateEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#guilds
+// https://tiramisu.chat/developers/docs/topics/gateway#guilds
 type GuildIntegrationsUpdateEvent struct {
 	GuildID discord.GuildID `json:"guild_id"`
 }
 
 // GuildMemberAddEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#guilds
+// https://tiramisu.chat/developers/docs/topics/gateway#guilds
 type GuildMemberAddEvent struct {
 	discord.Member
 	GuildID discord.GuildID `json:"guild_id"`
@@ -293,7 +293,7 @@ type GuildMemberAddEvent struct {
 
 // GuildMemberRemoveEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#guilds
+// https://tiramisu.chat/developers/docs/topics/gateway#guilds
 type GuildMemberRemoveEvent struct {
 	GuildID discord.GuildID `json:"guild_id"`
 	User    discord.User    `json:"user"`
@@ -301,7 +301,7 @@ type GuildMemberRemoveEvent struct {
 
 // GuildMemberUpdateEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#guilds
+// https://tiramisu.chat/developers/docs/topics/gateway#guilds
 type GuildMemberUpdateEvent struct {
 	GuildID                    discord.GuildID   `json:"guild_id"`
 	RoleIDs                    []discord.RoleID  `json:"roles"`
@@ -323,7 +323,7 @@ func (u *GuildMemberUpdateEvent) UpdateMember(m *discord.Member) {
 // GuildMembersChunkEvent is a dispatch event. It is sent when the Guild Request
 // Members command is sent.
 //
-// https://discord.com/developers/docs/topics/gateway#guilds
+// https://tiramisu.chat/developers/docs/topics/gateway#guilds
 type GuildMembersChunkEvent struct {
 	GuildID discord.GuildID  `json:"guild_id"`
 	Members []discord.Member `json:"members"`
@@ -356,7 +356,7 @@ type GuildMemberListUpdate struct {
 
 // GuildMemberListGroup is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#guilds
+// https://tiramisu.chat/developers/docs/topics/gateway#guilds
 type GuildMemberListGroup struct {
 	ID    string `json:"id"` // either discord.RoleID, "online" or "offline"
 	Count uint64 `json:"count"`
@@ -393,7 +393,7 @@ type GuildMemberListOpItem struct {
 
 // GuildRoleCreateEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#guilds
+// https://tiramisu.chat/developers/docs/topics/gateway#guilds
 type GuildRoleCreateEvent struct {
 	GuildID discord.GuildID `json:"guild_id"`
 	Role    discord.Role    `json:"role"`
@@ -401,7 +401,7 @@ type GuildRoleCreateEvent struct {
 
 // GuildRoleUpdateEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#guilds
+// https://tiramisu.chat/developers/docs/topics/gateway#guilds
 type GuildRoleUpdateEvent struct {
 	GuildID discord.GuildID `json:"guild_id"`
 	Role    discord.Role    `json:"role"`
@@ -409,7 +409,7 @@ type GuildRoleUpdateEvent struct {
 
 // GuildRoleDeleteEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#guilds
+// https://tiramisu.chat/developers/docs/topics/gateway#guilds
 type GuildRoleDeleteEvent struct {
 	GuildID discord.GuildID `json:"guild_id"`
 	RoleID  discord.RoleID  `json:"role_id"`
@@ -417,7 +417,7 @@ type GuildRoleDeleteEvent struct {
 
 // InviteCreateEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#invites
+// https://tiramisu.chat/developers/docs/topics/gateway#invites
 type InviteCreateEvent struct {
 	Code      string            `json:"code"`
 	CreatedAt discord.Timestamp `json:"created_at"`
@@ -434,7 +434,7 @@ type InviteCreateEvent struct {
 
 // InviteDeleteEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#invites
+// https://tiramisu.chat/developers/docs/topics/gateway#invites
 type InviteDeleteEvent struct {
 	Code      string            `json:"code"`
 	ChannelID discord.ChannelID `json:"channel_id"`
@@ -443,7 +443,7 @@ type InviteDeleteEvent struct {
 
 // MessageCreateEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#messages
+// https://tiramisu.chat/developers/docs/topics/gateway#messages
 type MessageCreateEvent struct {
 	discord.Message
 	Member *discord.Member `json:"member,omitempty"`
@@ -451,7 +451,7 @@ type MessageCreateEvent struct {
 
 // MessageUpdateEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#messages
+// https://tiramisu.chat/developers/docs/topics/gateway#messages
 type MessageUpdateEvent struct {
 	discord.Message
 	Member *discord.Member `json:"member,omitempty"`
@@ -459,7 +459,7 @@ type MessageUpdateEvent struct {
 
 // MessageDeleteEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#messages
+// https://tiramisu.chat/developers/docs/topics/gateway#messages
 type MessageDeleteEvent struct {
 	ID        discord.MessageID `json:"id"`
 	ChannelID discord.ChannelID `json:"channel_id"`
@@ -468,7 +468,7 @@ type MessageDeleteEvent struct {
 
 // MessageDeleteBulkEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#messages
+// https://tiramisu.chat/developers/docs/topics/gateway#messages
 type MessageDeleteBulkEvent struct {
 	IDs       []discord.MessageID `json:"ids"`
 	ChannelID discord.ChannelID   `json:"channel_id"`
@@ -477,7 +477,7 @@ type MessageDeleteBulkEvent struct {
 
 // MessageReactionAddEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#messages
+// https://tiramisu.chat/developers/docs/topics/gateway#messages
 type MessageReactionAddEvent struct {
 	UserID    discord.UserID    `json:"user_id"`
 	ChannelID discord.ChannelID `json:"channel_id"`
@@ -491,7 +491,7 @@ type MessageReactionAddEvent struct {
 
 // MessageReactionRemoveEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#messages
+// https://tiramisu.chat/developers/docs/topics/gateway#messages
 type MessageReactionRemoveEvent struct {
 	UserID    discord.UserID    `json:"user_id"`
 	ChannelID discord.ChannelID `json:"channel_id"`
@@ -502,7 +502,7 @@ type MessageReactionRemoveEvent struct {
 
 // MessageReactionRemoveAllEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#messages
+// https://tiramisu.chat/developers/docs/topics/gateway#messages
 type MessageReactionRemoveAllEvent struct {
 	ChannelID discord.ChannelID `json:"channel_id"`
 	MessageID discord.MessageID `json:"message_id"`
@@ -511,7 +511,7 @@ type MessageReactionRemoveAllEvent struct {
 
 // MessageReactionRemoveEmojiEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#messages
+// https://tiramisu.chat/developers/docs/topics/gateway#messages
 type MessageReactionRemoveEmojiEvent struct {
 	ChannelID discord.ChannelID `json:"channel_id"`
 	MessageID discord.MessageID `json:"message_id"`
@@ -528,14 +528,14 @@ type MessageAckEvent struct {
 // PresenceUpdateEvent is a dispatch event. It represents the structure of the
 // Presence Update Event object.
 //
-// https://discord.com/developers/docs/topics/gateway#presence-update-presence-update-event-fields
+// https://tiramisu.chat/developers/docs/topics/gateway#presence-update-presence-update-event-fields
 type PresenceUpdateEvent struct {
 	discord.Presence
 }
 
 // PresencesReplaceEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#presence
+// https://tiramisu.chat/developers/docs/topics/gateway#presence
 type PresencesReplaceEvent []PresenceUpdateEvent
 
 // SessionsReplaceEvent is a dispatch event. It is undocumented. It's likely
@@ -572,14 +572,14 @@ type UserUpdateEvent struct {
 
 // VoiceStateUpdateEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#voice
+// https://tiramisu.chat/developers/docs/topics/gateway#voice
 type VoiceStateUpdateEvent struct {
 	discord.VoiceState
 }
 
 // VoiceServerUpdateEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#voice
+// https://tiramisu.chat/developers/docs/topics/gateway#voice
 type VoiceServerUpdateEvent struct {
 	Token    string          `json:"token"`
 	GuildID  discord.GuildID `json:"guild_id"`
@@ -588,7 +588,7 @@ type VoiceServerUpdateEvent struct {
 
 // WebhooksUpdateEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#webhooks
+// https://tiramisu.chat/developers/docs/topics/gateway#webhooks
 type WebhooksUpdateEvent struct {
 	GuildID   discord.GuildID   `json:"guild_id"`
 	ChannelID discord.ChannelID `json:"channel_id"`
@@ -596,7 +596,7 @@ type WebhooksUpdateEvent struct {
 
 // InteractionCreateEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#webhooks
+// https://tiramisu.chat/developers/docs/topics/gateway#webhooks
 type InteractionCreateEvent struct {
 	discord.InteractionEvent
 }
@@ -631,7 +631,7 @@ type RelationshipRemoveEvent struct {
 
 // ReadyEvent is a dispatch event for READY.
 //
-// https://discord.com/developers/docs/topics/gateway#ready
+// https://tiramisu.chat/developers/docs/topics/gateway#ready
 type ReadyEvent struct {
 	Version int `json:"v"`
 
@@ -898,28 +898,28 @@ func ConvertSupplementalPresences(sps []SupplementalPresence) []discord.Presence
 
 // GuildScheduledEventCreateEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#guild-scheduled-event-create
+// https://tiramisu.chat/developers/docs/topics/gateway#guild-scheduled-event-create
 type GuildScheduledEventCreateEvent struct {
 	discord.GuildScheduledEvent
 }
 
 // GuildScheduledEventUpdateEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#guild-scheduled-event-update
+// https://tiramisu.chat/developers/docs/topics/gateway#guild-scheduled-event-update
 type GuildScheduledEventUpdateEvent struct {
 	discord.GuildScheduledEvent
 }
 
 // GuildScheduledEventDeleteEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#guild-scheduled-event-delete
+// https://tiramisu.chat/developers/docs/topics/gateway#guild-scheduled-event-delete
 type GuildScheduledEventDeleteEvent struct {
 	discord.GuildScheduledEvent
 }
 
 // GuildScheduledEventUserAddEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#guild-scheduled-event-user-add
+// https://tiramisu.chat/developers/docs/topics/gateway#guild-scheduled-event-user-add
 type GuildScheduledEventUserAddEvent struct {
 	// EventID is the id of the scheduled event
 	EventID discord.EventID `json:"guild_scheduled_event_id"`
@@ -931,7 +931,7 @@ type GuildScheduledEventUserAddEvent struct {
 
 // GuildScheduledEventUserRemoveEvent is a dispatch event.
 //
-// https://discord.com/developers/docs/topics/gateway#guild-scheduled-event-user-remove
+// https://tiramisu.chat/developers/docs/topics/gateway#guild-scheduled-event-user-remove
 type GuildScheduledEventUserRemoveEvent struct {
 	// EventID is the id of the scheduled event
 	EventID discord.EventID `json:"guild_scheduled_event_id"`

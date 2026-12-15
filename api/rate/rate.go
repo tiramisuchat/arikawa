@@ -9,7 +9,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/diamondburned/arikawa/v3/internal/moreatomic"
+	"github.com/tiramisuchat/arikawa/v3/internal/moreatomic"
 	"github.com/pkg/errors"
 )
 

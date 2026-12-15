@@ -5,10 +5,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/diamondburned/arikawa/v3/utils/json/enum"
+	"github.com/tiramisuchat/arikawa/v3/utils/json/enum"
 )
 
-// https://discord.com/developers/docs/resources/channel#message-object
+// https://tiramisu.chat/developers/docs/resources/channel#message-object
 type Message struct {
 	// ID is the id of the message.
 	ID MessageID `json:"id"`
@@ -115,14 +115,14 @@ func (m Message) URL() string {
 	}
 
 	return fmt.Sprintf(
-		"https://discord.com/channels/%s/%s/%s",
+		"https://tiramisu.chat/channels/%s/%s/%s",
 		guildID, m.ChannelID.String(), m.ID.String(),
 	)
 }
 
 type MessageType uint8
 
-// https://discord.com/developers/docs/resources/channel#message-object-message-types
+// https://tiramisu.chat/developers/docs/resources/channel#message-object-message-types
 const (
 	DefaultMessage MessageType = iota
 	RecipientAddMessage
@@ -166,7 +166,7 @@ type MessageFlags enum.Enum
 // NullMessage is the JSON null value of MessageFlags.
 const NullMessage MessageFlags = enum.Null
 
-// https://discord.com/developers/docs/resources/channel#message-object-message-flags
+// https://tiramisu.chat/developers/docs/resources/channel#message-object-message-flags
 const (
 	// CrosspostedMessage specifies whether the message has been published to
 	// subscribed channels (via Channel Following).
@@ -196,7 +196,7 @@ const (
 
 // StickerItem contains partial data of a Sticker.
 //
-// https://discord.com/developers/docs/resources/sticker#sticker-item-object
+// https://tiramisu.chat/developers/docs/resources/sticker#sticker-item-object
 type StickerItem struct {
 	// ID is the ID of the sticker.
 	ID StickerID `json:"id"`
@@ -210,10 +210,10 @@ type StickerItem struct {
 //
 // Supported ImageTypes: PNG
 func (s StickerItem) StickerURLWithType(t ImageType) string {
-	return "https://cdn.discordapp.com/stickers/" + t.format(s.ID.String())
+	return "https://cdn.tiramisu.chat/stickers/" + t.format(s.ID.String())
 }
 
-// https://discord.com/developers/docs/resources/channel#message-object-message-sticker-structure
+// https://tiramisu.chat/developers/docs/resources/channel#message-object-message-sticker-structure
 type Sticker struct {
 	// ID is the ID of the sticker.
 	ID StickerID `json:"id"`
@@ -265,12 +265,12 @@ func (s Sticker) TagList() []string {
 //
 // Supported ImageTypes: PNG
 func (s Sticker) StickerURLWithType(t ImageType) string {
-	return "https://cdn.discordapp.com/stickers/" + t.format(s.ID.String())
+	return "https://cdn.tiramisu.chat/stickers/" + t.format(s.ID.String())
 }
 
 type StickerType int
 
-// https://discord.com/developers/docs/resources/sticker#sticker-object-sticker-types
+// https://tiramisu.chat/developers/docs/resources/sticker#sticker-object-sticker-types
 const (
 	// StandardSticker is an official sticker in a pack, part of Nitro or in a removed purchasable pack.
 	StandardSticker StickerType = iota + 1
@@ -280,14 +280,14 @@ const (
 
 type StickerFormatType uint8
 
-// https://discord.com/developers/docs/resources/channel#message-object-message-sticker-format-types
+// https://tiramisu.chat/developers/docs/resources/channel#message-object-message-sticker-format-types
 const (
 	StickerFormatPNG    = 1
 	StickerFormatAPNG   = 2
 	StickerFormatLottie = 3
 )
 
-// https://discord.com/developers/docs/resources/channel#channel-mention-object
+// https://tiramisu.chat/developers/docs/resources/channel#channel-mention-object
 type ChannelMention struct {
 	// ChannelID is the ID of the channel.
 	ChannelID ChannelID `json:"id"`
@@ -306,7 +306,7 @@ type GuildUser struct {
 
 //
 
-// https://discord.com/developers/docs/resources/channel#message-object-message-activity-structure
+// https://tiramisu.chat/developers/docs/resources/channel#message-object-message-activity-structure
 type MessageActivity struct {
 	// Type is the type of message activity.
 	Type MessageActivityType `json:"type"`
@@ -316,7 +316,7 @@ type MessageActivity struct {
 
 type MessageActivityType uint8
 
-// https://discord.com/developers/docs/resources/channel#message-object-message-activity-types
+// https://tiramisu.chat/developers/docs/resources/channel#message-object-message-activity-types
 const (
 	JoinMessage MessageActivityType = iota + 1
 	SpectateMessage
@@ -326,7 +326,7 @@ const (
 
 //
 
-// https://discord.com/developers/docs/resources/channel#message-object-message-application-structure
+// https://tiramisu.chat/developers/docs/resources/channel#message-object-message-application-structure
 type MessageApplication struct {
 	// ID is the id of the application.
 	ID AppID `json:"id"`
@@ -375,7 +375,7 @@ func (m MessageApplication) CreatedAt() time.Time {
 //
 // Replies are created by including a message_reference when sending a message.
 // When sending, only MessageID is required.
-// https://discord.com/developers/docs/resources/channel#message-object-message-reference-structure
+// https://tiramisu.chat/developers/docs/resources/channel#message-object-message-reference-structure
 type MessageReference struct {
 	// MessageID is the id of the originating message.
 	MessageID MessageID `json:"message_id,omitempty"`
@@ -387,7 +387,7 @@ type MessageReference struct {
 
 //
 
-// https://discord.com/developers/docs/interactions/receiving-and-responding#message-interaction-object-message-interaction-structure
+// https://tiramisu.chat/developers/docs/interactions/receiving-and-responding#message-interaction-object-message-interaction-structure
 type MessageInteraction struct {
 	// ID is the id of the originating interaction.
 	ID InteractionID `json:"id"`
@@ -405,7 +405,7 @@ type MessageInteraction struct {
 
 //
 
-// https://discord.com/developers/docs/resources/channel#attachment-object
+// https://tiramisu.chat/developers/docs/resources/channel#attachment-object
 type Attachment struct {
 	// ID is the attachment id.
 	ID AttachmentID `json:"id"`
@@ -434,7 +434,7 @@ type Attachment struct {
 
 //
 
-// https://discord.com/developers/docs/resources/channel#reaction-object
+// https://tiramisu.chat/developers/docs/resources/channel#reaction-object
 type Reaction struct {
 	// Count is the amount of times the emoji has been used to react.
 	Count int `json:"count"`

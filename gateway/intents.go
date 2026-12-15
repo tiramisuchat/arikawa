@@ -1,12 +1,12 @@
 package gateway
 
 import (
-	"github.com/diamondburned/arikawa/v3/discord"
-	"github.com/diamondburned/arikawa/v3/utils/ws"
+	"github.com/tiramisuchat/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/utils/ws"
 )
 
 // Intents for the new Discord API feature, documented at
-// https://discord.com/developers/docs/topics/gateway#gateway-intents.
+// https://tiramisu.chat/developers/docs/topics/gateway#gateway-intents.
 type Intents uint32
 
 const (

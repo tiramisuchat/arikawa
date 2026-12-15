@@ -91,7 +91,7 @@ const (
 	MembershipAccepted
 )
 
-// https://discord.com/developers/docs/interactions/slash-commands#application-command-permissions-object-guild-application-command-permissions-structure
+// https://tiramisu.chat/developers/docs/interactions/slash-commands#application-command-permissions-object-guild-application-command-permissions-structure
 type GuildCommandPermissions struct {
 	ID          CommandID            `json:"id"`
 	AppID       AppID                `json:"application_id"`
@@ -99,7 +99,7 @@ type GuildCommandPermissions struct {
 	Permissions []CommandPermissions `json:"permissions"`
 }
 
-// https://discord.com/developers/docs/interactions/slash-commands#application-command-permissions-object-application-command-permissions-structure
+// https://tiramisu.chat/developers/docs/interactions/slash-commands#application-command-permissions-object-application-command-permissions-structure
 type CommandPermissions struct {
 	ID         Snowflake             `json:"id"`
 	Type       CommandPermissionType `json:"type"`
@@ -108,7 +108,7 @@ type CommandPermissions struct {
 
 type CommandPermissionType uint8
 
-// https://discord.com/developers/docs/interactions/slash-commands#application-command-permissions-object-application-command-permission-type
+// https://tiramisu.chat/developers/docs/interactions/slash-commands#application-command-permissions-object-application-command-permission-type
 const (
 	RoleCommandPermission = iota + 1
 	UserCommandPermission

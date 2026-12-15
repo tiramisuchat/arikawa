@@ -1,14 +1,14 @@
 package api
 
 import (
-	"github.com/diamondburned/arikawa/v3/discord"
-	"github.com/diamondburned/arikawa/v3/utils/httputil"
-	"github.com/diamondburned/arikawa/v3/utils/json/option"
+	"github.com/tiramisuchat/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/utils/httputil"
+	"github.com/tiramisuchat/arikawa/v3/utils/json/option"
 )
 
 // CreateScheduledEventData is the structure for creating a scheduled event.
 //
-// https://discord.com/developers/docs/resources/guild-scheduled-event#create-guild-scheduled-event-json-params
+// https://tiramisu.chat/developers/docs/resources/guild-scheduled-event#create-guild-scheduled-event-json-params
 type CreateScheduledEventData struct {
 	// ChannelID is the channel id of the scheduled event.
 	ChannelID discord.ChannelID `json:"channel_id"`
@@ -32,7 +32,7 @@ type CreateScheduledEventData struct {
 
 // EditScheduledEventData is the structure for modifying a scheduled event.
 //
-// https://discord.com/developers/docs/resources/guild-scheduled-event#modify-guild-scheduled-event-json-params
+// https://tiramisu.chat/developers/docs/resources/guild-scheduled-event#modify-guild-scheduled-event-json-params
 type EditScheduledEventData struct {
 	// ChannelID is the new channel id of the scheduled event.
 	ChannelID discord.ChannelID `json:"channel_id,omitempty"`
@@ -58,7 +58,7 @@ type EditScheduledEventData struct {
 
 // GuildScheduledEventUser represents a user interested in a scheduled event.
 //
-// https://discord.com/developers/docs/resources/guild-scheduled-event#guild-scheduled-event-user-object
+// https://tiramisu.chat/developers/docs/resources/guild-scheduled-event#guild-scheduled-event-user-object
 type GuildScheduledEventUser struct {
 	// EventID is the id of the scheduled event.
 	EventID discord.EventID `json:"guild_scheduled_event_id"`
@@ -70,7 +70,7 @@ type GuildScheduledEventUser struct {
 
 // ListScheduledEventUsers returns a list of users currently in a scheduled event.
 //
-// https://discord.com/developers/docs/resources/guild-scheduled-event#get-guild-scheduled-event-users
+// https://tiramisu.chat/developers/docs/resources/guild-scheduled-event#get-guild-scheduled-event-users
 func (c *Client) ListScheduledEventUsers(
 	guildID discord.GuildID, eventID discord.EventID, limit option.NullableInt,
 	withMember bool, before, after discord.UserID) ([]GuildScheduledEventUser, error) {
@@ -95,7 +95,7 @@ func (c *Client) ListScheduledEventUsers(
 
 // ListScheduledEvents lists the scheduled events in a guild.
 //
-// https://discord.com/developers/docs/resources/guild-scheduled-event#get-guild-scheduled-event-users
+// https://tiramisu.chat/developers/docs/resources/guild-scheduled-event#get-guild-scheduled-event-users
 func (c *Client) ListScheduledEvents(guildID discord.GuildID, withUserCount bool) ([]discord.GuildScheduledEvent, error) {
 	var scheduledEvents []discord.GuildScheduledEvent
 	var params struct {
@@ -110,7 +110,7 @@ func (c *Client) ListScheduledEvents(guildID discord.GuildID, withUserCount bool
 
 // CreateScheduledEvent creates a new scheduled event.
 //
-// https://discord.com/developers/docs/resources/guild-scheduled-event#create-guild-scheduled-event
+// https://tiramisu.chat/developers/docs/resources/guild-scheduled-event#create-guild-scheduled-event
 func (c *Client) CreateScheduledEvent(guildID discord.GuildID, reason AuditLogReason,
 	data CreateScheduledEventData) (*discord.GuildScheduledEvent, error) {
 	var scheduledEvent *discord.GuildScheduledEvent
@@ -124,7 +124,7 @@ func (c *Client) CreateScheduledEvent(guildID discord.GuildID, reason AuditLogRe
 
 // EditScheduledEvent modifies the attributes of a scheduled event.
 //
-// https://discord.com/developers/docs/resources/guild-scheduled-event#modify-guild-scheduled-event
+// https://tiramisu.chat/developers/docs/resources/guild-scheduled-event#modify-guild-scheduled-event
 func (c *Client) EditScheduledEvent(guildID discord.GuildID, eventID discord.EventID, reason AuditLogReason,
 	data EditScheduledEventData) (*discord.GuildScheduledEvent, error) {
 	var modifiedEvent *discord.GuildScheduledEvent
@@ -138,7 +138,7 @@ func (c *Client) EditScheduledEvent(guildID discord.GuildID, eventID discord.Eve
 
 // DeleteScheduledEvent deletes a scheduled event.
 //
-// https://discord.com/developers/docs/resources/guild-scheduled-event#delete-guild-scheduled-event
+// https://tiramisu.chat/developers/docs/resources/guild-scheduled-event#delete-guild-scheduled-event
 func (c *Client) DeleteScheduledEvent(guildID discord.GuildID, eventID discord.EventID) error {
 	return c.FastRequest(
 		"DELETE", EndpointGuilds+guildID.String()+"/scheduled-events/"+eventID.String(),
@@ -147,7 +147,7 @@ func (c *Client) DeleteScheduledEvent(guildID discord.GuildID, eventID discord.E
 
 // ScheduledEvent retrieves the information on the scheduled event
 //
-// https://discord.com/developers/docs/resources/guild-scheduled-event#get-guild-scheduled-event
+// https://tiramisu.chat/developers/docs/resources/guild-scheduled-event#get-guild-scheduled-event
 func (c *Client) ScheduledEvent(guildID discord.GuildID, eventID discord.EventID, withUserCount bool) (*discord.GuildScheduledEvent, error) {
 	var params struct {
 		WithUserCount bool `schema:"with_user_count"`

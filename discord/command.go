@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/diamondburned/arikawa/v3/utils/json"
-	"github.com/diamondburned/arikawa/v3/utils/json/option"
+	"github.com/tiramisuchat/arikawa/v3/utils/json"
+	"github.com/tiramisuchat/arikawa/v3/utils/json/option"
 	"github.com/pkg/errors"
 )
 
@@ -22,7 +22,7 @@ const (
 // Command is the base "command" model that belongs to an application. This is
 // what you are creating when you POST a new command.
 //
-// https://discord.com/developers/docs/interactions/application-commands#application-command-object-application-command-structure
+// https://tiramisu.chat/developers/docs/interactions/application-commands#application-command-object-application-command-structure
 type Command struct {
 	// ID is the unique id of the command.
 	ID CommandID `json:"id"`
@@ -69,7 +69,7 @@ type Command struct {
 // to the constants for valid language codes.
 //
 // The list of all valid language codes are at
-// https://discord.com/developers/docs/reference#locales
+// https://tiramisu.chat/developers/docs/reference#locales
 type Language string
 
 // StringLocales is the map mapping a language code to a localized string.

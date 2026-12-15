@@ -1,10 +1,10 @@
 package api
 
 import (
-	"github.com/diamondburned/arikawa/v3/discord"
-	"github.com/diamondburned/arikawa/v3/internal/intmath"
-	"github.com/diamondburned/arikawa/v3/utils/httputil"
-	"github.com/diamondburned/arikawa/v3/utils/json/option"
+	"github.com/tiramisuchat/arikawa/v3/discord"
+	"github.com/tiramisuchat/arikawa/v3/internal/intmath"
+	"github.com/tiramisuchat/arikawa/v3/utils/httputil"
+	"github.com/tiramisuchat/arikawa/v3/utils/json/option"
 )
 
 const MaxMemberFetchLimit = 1000
@@ -99,7 +99,7 @@ func (c *Client) membersAfter(
 	)
 }
 
-// https://discord.com/developers/docs/resources/guild#add-guild-member-json-params
+// https://tiramisu.chat/developers/docs/resources/guild#add-guild-member-json-params
 type AddMemberData struct {
 	// Token is an oauth2 access token granted with the guilds.join to the
 	// bot's application for the user you want to add to the guild.
@@ -143,7 +143,7 @@ func (c *Client) AddMember(
 	)
 }
 
-// https://discord.com/developers/docs/resources/guild#add-guild-member-json-params
+// https://tiramisu.chat/developers/docs/resources/guild#add-guild-member-json-params
 type ModifyMemberData struct {
 	// Nick is the value to set users nickname to.
 	//
@@ -190,7 +190,7 @@ func (c *Client) ModifyMember(
 	)
 }
 
-// https://discord.com/developers/docs/resources/guild#get-guild-prune-count-query-string-params
+// https://tiramisu.chat/developers/docs/resources/guild#get-guild-prune-count-query-string-params
 type PruneCountData struct {
 	// Days is the number of days to count prune for (1 or more, default 7).
 	Days uint `schema:"days"`
@@ -223,7 +223,7 @@ func (c *Client) PruneCount(guildID discord.GuildID, data PruneCountData) (uint,
 	)
 }
 
-// https://discord.com/developers/docs/resources/guild#begin-guild-prune-query-string-params
+// https://tiramisu.chat/developers/docs/resources/guild#begin-guild-prune-query-string-params
 type PruneData struct {
 	// Days is the number of days to prune (1 or more, default 7).
 	Days uint `schema:"days"`
@@ -299,7 +299,7 @@ func (c *Client) GetBan(guildID discord.GuildID, userID discord.UserID) (*discor
 	)
 }
 
-// https://discord.com/developers/docs/resources/guild#create-guild-ban-query-string-params
+// https://tiramisu.chat/developers/docs/resources/guild#create-guild-ban-query-string-params
 type BanData struct {
 	// DeleteDays is the number of days to delete messages for (0-7).
 	DeleteDays option.Uint `schema:"delete_message_days,omitempty"`
